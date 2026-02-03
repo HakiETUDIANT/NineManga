@@ -1,0 +1,47 @@
+{
+  "moduleInfo": {
+    "moduleName": "NineManga FR Fix",
+    "moduleInitials": "NM",
+    "moduleDesc": "Version corrigée pour NineManga FR - 2026",
+    "developer": "Community Fix",
+    "moduleID": "23310521_fixed",
+    "moduleImage": "https://i.postimg.cc/6pvDJNKt/ninemanga.png",
+    "moduleVersion": 1.5,
+    "moduleLenguage": "FR",
+    "moduleType": "Image",
+    "nsfw": false,
+    "baseURL": "https://fr.ninemanga.com/"
+  },
+  "global": { "variables": [], "cookies": [], "headers": [{"key":"Referer", "value":"https://fr.ninemanga.com/"}] },
+  "mainPage": [
+    {
+      "request": {
+        "url": "https://fr.ninemanga.com/",
+        "method": "get",
+        "headers": [],
+        "httpBody": null
+      },
+      "javascriptConfig": {
+        "removeJavascript": true,
+        "loadInWebView": true,
+        "javaScript": "/* Code optimisé pour extraire les updates et les tops */ var savedData = document.getElementById('ketsu-final-data'); var output = []; const emptyKeyValue = [new KeyValue('','')]; function Data(image, title, description, field1, field2, field3, field4, isChapter, link) { this.image = image; this.title = title; this.description = description; this.field1 = field1; this.field2 = field2; this.field3 = field3; this.field4 = field4; this.isChapter = isChapter; this.link = link; } document.querySelectorAll('.pop_update li, .rightbox li').forEach(manga => { let imgTag = manga.querySelector('img'); let image = imgTag ? (imgTag.getAttribute('data-src') || imgTag.src) : ''; let title = manga.querySelector('a.bookname, .show_book_desc')?.textContent || 'Sans titre'; let link = manga.querySelector('a')?.href + '?waring=1'; output.push(new Data(new ModuleRequest(image, 'get', emptyKeyValue, null), title, '', '', '', '', '', false, new ModuleRequest(link, 'get', emptyKeyValue, null))); }); result.set(output);"
+      }
+    }
+  ],
+  "info": [ {
+    "request": { "url": "", "method": "get", "headers": [], "httpBody": null },
+    "javascriptConfig": {
+      "removeJavascript": true,
+      "loadInWebView": false,
+      "javaScript": "/* Fix pour la liste des chapitres */ var image = document.querySelector('.bookface > img')?.src; var title = document.querySelector('span[itemprop=\"name\"]')?.textContent; var chapters = []; document.querySelectorAll('.silde li a').forEach(c => { let chapLink = c.href.replace('.html', '-10-1.html'); chapters.push(new Chapter(c.title.trim(), new ModuleRequest(chapLink, 'get', [], null))); }); chapters.reverse(); result.set(new InfoData(title, '', chapters));"
+    }
+  } ],
+  "chapters": [ {
+    "request": { "url": "", "method": "get", "headers": [], "httpBody": null },
+    "javascriptConfig": {
+      "removeJavascript": true,
+      "loadInWebView": false,
+      "javaScript": "/* Fix pour le lecteur d'images */ var images = []; var imgs = document.querySelectorAll('.pic_box img, .manga_pic'); imgs.forEach(i => { images.push(new ModuleRequest(i.src, 'get', [], null)); }); result.set(images);"
+    }
+  } ]
+}
